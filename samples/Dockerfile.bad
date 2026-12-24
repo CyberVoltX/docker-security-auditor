@@ -1,0 +1,4 @@
+﻿FROM python:latest
+ENV API_KEY=sk-live-123456789
+RUN chmod 777 /app
+CMD ["python", "app.py"]
