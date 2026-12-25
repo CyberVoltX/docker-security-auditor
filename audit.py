@@ -14,6 +14,7 @@ def render_table(title: str, results: list[dict]):
         return
 
     table = Table(title=title, show_lines=True)
+    table.add_column("CIS ID", style="bold cyan", no_wrap=True)
     table.add_column("Severity", style="bold")
     table.add_column("Location")
     table.add_column("Security Issue")
@@ -22,7 +23,8 @@ def render_table(title: str, results: list[dict]):
     colors = {"CRITICAL": "bold red", "HIGH": "red", "MEDIUM": "yellow", "LOW": "blue", "INFO": "cyan"}
     for item in results:
         sev = item["severity"]
-        table.add_row(f"[{colors.get(sev, 'white')}]{sev}[/]", item["location"], item["issue"], item["fix"])
+        cis = item.get("cis_id", "N/A")
+        table.add_row(cis, f"[{colors.get(sev, 'white')}]{sev}[/]", item["location"], item["issue"], item["fix"])
 
     console.print(table)
 

@@ -14,6 +14,7 @@ def audit_dockerfile(filepath: str) -> list[dict]:
 
         if line.upper().startswith("FROM ") and ":LATEST" in line.upper():
             findings.append({
+                "cis_id": "CIS 4.7",
                 "severity": "MEDIUM",
                 "location": f"Line {line_num}",
                 "issue": "Base image uses mutable ':latest' tag.",
@@ -22,6 +23,7 @@ def audit_dockerfile(filepath: str) -> list[dict]:
 
         if re.match(r"^(ENV|ARG)\s+.*(PASSWORD|SECRET|API_KEY|TOKEN|PRIVATE_KEY)\s*=", line, re.IGNORECASE):
             findings.append({
+                "cis_id": "CIS 4.10",
                 "severity": "HIGH",
                 "location": f"Line {line_num}",
                 "issue": "Hardcoded secret detected in ENV/ARG instruction.",
@@ -30,6 +32,7 @@ def audit_dockerfile(filepath: str) -> list[dict]:
 
         if "chmod 777" in line:
             findings.append({
+                "cis_id": "CIS 4.9",
                 "severity": "HIGH",
                 "location": f"Line {line_num}",
                 "issue": "World-writable permissions set (chmod 777).",
@@ -41,6 +44,7 @@ def audit_dockerfile(filepath: str) -> list[dict]:
 
     if not has_non_root_user:
         findings.append({
+            "cis_id": "CIS 4.1",
             "severity": "HIGH",
             "location": "Global",
             "issue": "Container defaults to 'root' user (no non-root USER instruction).",
